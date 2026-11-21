@@ -3268,7 +3268,7 @@ export default function ChatPage() {
             </div>
           </form>
           <p className="mt-1.5 text-center text-[10.5px] text-slate-600">
-            Chat temporarily uses Google Gemini. Aetheris can make mistakes; verify important information.
+            Chat runs on Aetheris's own open-model inference. Aetheris can make mistakes; verify important information.
           </p>
         </div>
       </div>

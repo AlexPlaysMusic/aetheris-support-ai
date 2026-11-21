@@ -2,33 +2,37 @@
 
 ## Status and architecture
 
-The developer API and key-management layer are Aetheris-owned. The website's
-chatbot temporarily uses Gemini so visitors can chat while Aetheris has no
-deployed model server. This is a third-party inference service, not an Aetheris
-foundation model. The `/api/v1` developer API serves exclusively through a
-configured OpenAI-compatible provider (OpenRouter, Groq, local vLLM, or an
-Aetheris inference host) — Google's key is deliberately not a fallback there.
-Callers only ever hold Aetheris API keys, never provider keys.
+The developer API and key-management layer are Aetheris-owned. Chat and the
+developer API both run on OpenAI-compatible inference configured per
+environment: a local Ollama server during development, and a self-controlled
+inference host (or another OpenAI-compatible provider) in production. The
+website chat never falls back to Gemini or any commercial hosted model — a
+chatbot that reaches for a paid API behind a fake model name is exactly the
+pretense this architecture exists to avoid. Callers only ever hold Aetheris
+API keys, never provider keys.
 
 Developer API keys (SHA-256 digests plus metadata) are stored in Vercel Blob
 on the production project, in a JSON file directory on self-hosted deploys, or
 in process memory as a last resort — no Redis is required for keys. Upstash
 Redis, when configured, remains the store for the application's credit ledger
-and strict rate counters. Aetheris inference still runs
-separately on a GPU host under Aetheris's control; the repository currently has
+and strict rate counters. Chat, developer API, and support inference all run
+separately from the website on an OpenAI-compatible host under Aetheris's
+control — a local Ollama server during development, a GPU host later; the
+repository currently has
 no deployed GPU inference host or selected model weights. No foundation-model
 ownership or training is claimed.
 
 ```text
 Website / public API (Vercel)
-  ├─ /api/chat             website chat (temporarily Gemini)
+  ├─ /api/chat             website chat (OpenAI-compatible inference)
   ├─ /api/v1/*             authenticated developer API
   │     └─ configured OpenAI-compatible provider (required; no Google fallback)
   ├─ /api/keys             signed-in key creation, usage, and revocation
   └─ Key store             Vercel Blob / file / memory (SHA-256 digests)
-             │ HTTPS + private provider bearer key
+             │ HTTPS + private inference bearer key
              ▼
-OpenAI-compatible provider (OpenRouter, Groq, local vLLM, or Aetheris GPU host)
+Inference host — OpenAI-compatible (local Ollama in dev, OpenRouter, Groq,
+             local vLLM, or an Aetheris GPU host in production)
   └─ /v1/models and /v1/chat/completions
 ```
 
@@ -52,7 +56,8 @@ The `vscode-extension` directory contains the Aetheris AI VS Code extension.
 It signs users in through the existing website, stores a revocable 30-day
 access token in VS Code SecretStorage, and uses the website's `/api/chat`
 endpoint for chat and selected-code assistance. Prompts are processed by
-Gemini temporarily, as disclosed in the extension and the privacy policy.
+the configured Aetheris inference host, as disclosed in the extension and
+the privacy policy.
 The Marketplace account owner must publish the generated VSIX; publishing is
 not automated by this repository.
 
@@ -176,22 +181,23 @@ configurable, but a Vercel function can still terminate earlier.
 
 ## Feature availability
 
-- Website chat temporarily calls Gemini using the server-only
-  `GOOGLE_GENERATIVE_AI_API_KEY`; configure it in Vercel's server environment.
-  Keep the key out of client-side variables and browser storage.
-  The current chat aliases map to `gemini-3.1-flash-lite`,
-  `gemini-3.5-flash-lite`, and `gemini-3.8-flash`, respectively.
-- The public developer API serves exclusively through the configured
-  OpenAI-compatible provider (`AETHERIS_INFERENCE_BASE_URL` /
-  `AETHERIS_INFERENCE_API_KEY` / `AETHERIS_MODELS_JSON`); when those are
+- Website chat, developer API, and support routes all resolve through one
+  server-side inference configuration: `AETHERIS_INFERENCE_BASE_URL` /
+  `AETHERIS_INFERENCE_API_KEY` / `AETHERIS_MODELS_JSON` (set it in Vercel's
+  server environment for production; `.env.local` points it at local Ollama
+  during development). Keep the key out of client-side variables and browser
+  storage. A localhost base URL is refused at config time when `VERCEL` is
+  set. The website chat never calls Gemini or any commercial hosted model.
+- The public developer API serves exclusively through that same
+  OpenAI-compatible provider; when those are
   unset it returns 503 and never falls back to Google. Paid aliases are gated
   by the key owner's membership, re-verified against PayPal at request time.
   Support replies and prompt classification also require a configured
   inference host and have no fallback.
 - Image generation is explicitly unavailable until a separate Aetheris image
   inference model is deployed; it does not fall back to Gemini.
-- This temporary chat connection should be replaced when a real Aetheris model
-  is deployed and verified.
+- Persistent conversation history (`/api/conversations`) requires
+  `DATABASE_URL` (Postgres); without it, clients keep local-only history.
 - API custom-domain DNS, Vercel environment configuration, GPU provisioning,
   model selection/download, and production deployment remain operational setup
   steps. Nothing here deploys or overwrites production.

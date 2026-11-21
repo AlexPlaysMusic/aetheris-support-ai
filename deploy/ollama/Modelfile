@@ -1,0 +1,18 @@
+# Aetheris local inference profile — CPU host (16 GB RAM, no GPU).
+# Build: ollama create aetheris -f deploy/ollama/Modelfile
+# The site's three model aliases (aetheris-basic / aetheris-asteroid /
+# aetheris-pro) point at this single Qwen3 4B quant through
+# AETHERIS_MODELS_JSON; repointing them at a remote host later is an
+# env change, not a code change.
+#
+# FROM qwen3:4b-instruct (Qwen3-4B-Instruct-2507), NOT qwen3:4b —
+# the plain qwen3:4b tag resolves to Qwen3-4B-Thinking-2507 (verified:
+# identical digest 359d7dd4bcda, /api/show thinking values [true]),
+# which cannot stop thinking: on this CPU every turn burned ~250
+# reasoning tokens (~20-30s) before the first visible token.
+FROM qwen3:4b-instruct
+
+# Ollama's default num_ctx (4096) is smaller than the chat route's
+# boundContext() budget (~8k tokens) — oldest messages would silently
+# fall out of the model's view mid-conversation.
+PARAMETER num_ctx 8192

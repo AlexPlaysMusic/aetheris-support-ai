@@ -84,21 +84,13 @@ export default function PrivacyPage() {
 
         <Section title="Messages and files">
           <p>
-            While Aetheris inference is being set up, chat prompts and supported
-            attachments, including code you choose to share from the VS Code
-            extension, are sent through our application services to Google
-            Gemini to generate replies. Google processes that data under its{' '}
-            <a
-              href="https://policies.google.com/privacy"
-              target="_blank"
-              rel="noreferrer"
-              className="text-cyan-300 underline"
-            >
-              privacy policy
-            </a>
-            . Developer API requests are sent to the configured Aetheris
-            inference host. API keys are stored as hashes. Image generation is
-            unavailable until an Aetheris image model is deployed. Automated
+            Chat prompts and supported attachments, including code you choose to
+            share from the VS Code extension, are sent through our application
+            services to the configured Aetheris inference host, which runs
+            open-weight models, to generate replies. Developer API requests are
+            sent to the same inference host. API keys are stored as hashes.
+            Image generation is unavailable until an Aetheris image model is
+            deployed. Automated
             safety checks may not identify every unsafe request.
             Don&apos;t send anything you wouldn&apos;t want processed —
             especially passwords, ID documents, or other people&apos;s private data.

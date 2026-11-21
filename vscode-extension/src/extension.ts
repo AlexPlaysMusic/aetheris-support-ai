@@ -495,7 +495,7 @@ class AetherisChatView implements vscode.WebviewViewProvider {
     <span id="account">Not signed in</span>
   </header>
   <div id="auth"><button id="signin">Sign in</button><button id="signout" class="secondary small">Sign out</button></div>
-  <p id="notice">Sign in with your Aetheris account to chat. Prompts are processed by Google Gemini through Aetheris.</p>
+  <p id="notice">Sign in with your Aetheris account to chat. Prompts are processed by the Aetheris inference service.</p>
   <div id="messages" role="log" aria-live="polite"></div>
   <div id="composer">
     <textarea id="prompt" aria-label="Message Aetheris" placeholder="Ask Aetheris about your code…" maxlength="${MAX_PROMPT_CHARS}"></textarea>

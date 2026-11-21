@@ -20,6 +20,18 @@ function isRecord(value: unknown): value is Record<string, unknown> {
   return value !== null && typeof value === 'object' && !Array.isArray(value);
 }
 
+/** localhost, 127.x.x.x, [::1], 0.0.0.0 — hosts only reachable from this machine. */
+function isLoopbackHostname(hostname: string): boolean {
+  const host = hostname.toLowerCase();
+  return (
+    host === 'localhost' ||
+    host === '::1' ||
+    host === '[::1]' ||
+    host === '0.0.0.0' ||
+    /^127(\.\d{1,3}){3}$/.test(host)
+  );
+}
+
 export function getAetherisInferenceConfig(): AetherisInferenceConfig {
   const rawModels = process.env.AETHERIS_MODELS_JSON?.trim() ?? '';
   let parsedModels: unknown = [];
@@ -93,6 +105,15 @@ export function getAetherisInferenceConfig(): AetherisInferenceConfig {
     if (url.protocol !== 'https:' && url.hostname !== 'localhost') {
       throw new Error('Aetheris inference must use HTTPS outside localhost.');
     }
+    if (process.env.VERCEL && isLoopbackHostname(url.hostname)) {
+      // A Vercel deployment runs on Vercel's servers: a localhost
+      // AETHERIS_INFERENCE_BASE_URL would make every chat request dial
+      // the visitor's own machine (or fail), never ours. Fail loudly
+      // at config time instead of 500ing at stream time.
+      throw new Error(
+        'AETHERIS_INFERENCE_BASE_URL must not be a localhost address in a Vercel deployment. Configure a remote OpenAI-compatible inference host.'
+      );
+    }
   }
 
   return { baseUrl, apiKey, timeoutMs, models };
@@ -149,7 +170,16 @@ export async function listAvailableAetherisModels(
       isRecord(item) && typeof item['id'] === 'string' ? [item['id']] : []
     )
   );
-  return config.models.filter((model) => loadedIds.has(model.upstreamModel));
+  // Ollama's OpenAI-compatible listing reports tagged ids (`aetheris:latest`)
+  // while /chat/completions accepts the untagged name. Normalize only the
+  // default tag so exact-match providers (OpenRouter, Groq) keep matching
+  // exactly and distinct tags (`aetheris:v2`) stay distinct.
+  const normalize = (id: string) =>
+    id.endsWith(':latest') ? id.slice(0, -':latest'.length) : id;
+  const normalizedLoaded = new Set([...loadedIds].map(normalize));
+  return config.models.filter((model) =>
+    normalizedLoaded.has(normalize(model.upstreamModel))
+  );
 }
 
 export type ResolvedInferenceConfig = AetherisInferenceConfig & {
@@ -161,9 +191,10 @@ export type ResolvedInferenceConfig = AetherisInferenceConfig & {
  * Inference configuration for the developer API: one OpenAI-compatible
  * provider (OpenRouter, Groq, a local server, or an Aetheris inference host)
  * configured through AETHERIS_INFERENCE_BASE_URL / AETHERIS_INFERENCE_API_KEY /
- * AETHERIS_MODELS_JSON. Google's key serves the website chat only and is
- * deliberately not a fallback here. Throws only for genuinely invalid config
- * (malformed AETHERIS_MODELS_JSON / non-HTTPS host) — that stays loud.
+ * AETHERIS_MODELS_JSON. Chat, support, and the developer API all resolve
+ * through this same configuration — there is no commercial-provider fallback
+ * anywhere. Throws only for genuinely invalid config (malformed
+ * AETHERIS_MODELS_JSON / non-HTTPS host) — that stays loud.
  */
 export function resolveInferenceConfig(): ResolvedInferenceConfig {
   const env = getAetherisInferenceConfig();

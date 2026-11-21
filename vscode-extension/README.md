@@ -12,7 +12,7 @@ code, request a fix, or generate code without leaving your editor.
 - Review a code suggestion, then explicitly confirm before it replaces editor
   text.
 - Store the revocable sign-in token in VS Code SecretStorage; the extension
-  never asks for a Gemini or provider API key.
+  never asks for a provider or inference API key.
 - The extension is proprietary. Marketplace users may install and use it; the
   source code is not open source.
 
@@ -25,8 +25,9 @@ only a hash of the 30-day extension token and accepts it only for chat requests.
 Sign out from the view title menu or run **Aetheris: Sign Out** to revoke it.
 
 Your prompts and selected-code context are sent to the Aetheris website API,
-which currently uses Google Gemini to generate chat responses. Do not send
-secrets or sensitive code unless you are comfortable with that processing.
+which uses the configured Aetheris inference host (open-weight models) to
+generate chat responses. Do not send secrets or sensitive code unless you are
+comfortable with that processing.
 See the [Aetheris Privacy Policy](https://www.aetherisai.me/privacy).
 
 ## Install from a VSIX
