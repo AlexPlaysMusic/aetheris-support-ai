@@ -52,7 +52,7 @@ export default function IdeAuthForm({ state }: { state: string }) {
 
   return (
     <main className="flex min-h-screen items-center justify-center bg-abyss px-5 text-slate-100">
-      <section className="w-full max-w-md rounded-2xl border border-white/10 bg-surface p-6 shadow-2xl">
+      <section className="w-full max-w-md rounded-2xl border border-white/10 bg-surface p-6 shadow-2xl shadow-black/60">
         <div className="flex items-center gap-3">
           <img src="/aetheris-portal.png" alt="" width={44} height={44} className="rounded-xl" />
           <div>

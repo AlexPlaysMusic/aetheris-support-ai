@@ -89,7 +89,7 @@ export default function AuthModal({
 
   return (
     <div
-      className="animate-fade fixed inset-0 z-[70] flex items-center justify-center bg-black/75 p-4 backdrop-blur-sm"
+      className="animate-fade fixed inset-0 z-[70] flex items-center justify-center bg-black/70 p-4 backdrop-blur-sm"
       role="dialog"
       aria-modal="true"
       aria-labelledby="auth-dialog-title"

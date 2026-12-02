@@ -2755,7 +2755,7 @@ export default function ChatPage() {
                   ? `, ${session.user.name.split(' ')[0]}`
                   : ''}
               </h1>
-              <p className="mt-2 max-w-sm text-[14px] leading-6 text-slate-400">
+              <p className="mt-2 max-w-sm text-[14px] leading-6 text-slate-300">
                 What are we working on today?
               </p>
               <p className="mt-1.5 max-w-sm text-[12.5px] leading-6 text-slate-500">
@@ -2778,7 +2778,7 @@ export default function ChatPage() {
                   </button>
                 ))}
               </div>
-              <p className="mt-5 text-[11px] text-slate-600">
+              <p className="mt-5 text-[11px] text-slate-500">
                 Using {activeModel.label}
               </p>
             </div>
@@ -3122,7 +3122,7 @@ export default function ChatPage() {
 
           <form
             onSubmit={onFormSubmit}
-            className="relative rounded-2xl border border-white/10 bg-surface p-2 focus-within:border-white/25"
+            className="relative rounded-2xl border border-white/10 bg-surface p-2 transition focus-within:border-cyan-300/40 focus-within:shadow-[0_0_0_3px_rgba(37,195,255,0.06)]"
           >
             {showSlashMenu && (
               <div

@@ -35,6 +35,47 @@ body {
 *::-webkit-scrollbar-track {
   background: transparent;
 }
+*::-webkit-scrollbar-thumb:hover {
+  background: rgba(148, 163, 184, 0.55);
+}
+*::-webkit-scrollbar-thumb:active {
+  background: rgba(148, 163, 184, 0.72);
+}
+
+/* ---------- clean-UI foundation ----------
+   One motion language, one focus language, one selection color for the
+   whole app. These are element selectors, so they sit below Tailwind
+   utilities in specificity: any explicit `transition` / `focus:*` class
+   in JSX still wins over them. */
+::selection {
+  background: rgba(37, 195, 255, 0.3);
+  color: #f8fafc;
+}
+
+button,
+a,
+input,
+select,
+[role='button'],
+[role='menuitem'],
+[role='option'],
+[role='tab'],
+[role='switch'] {
+  transition:
+    color 150ms cubic-bezier(0.4, 0, 0.2, 1),
+    background-color 150ms cubic-bezier(0.4, 0, 0.2, 1),
+    border-color 150ms cubic-bezier(0.4, 0, 0.2, 1),
+    box-shadow 150ms cubic-bezier(0.4, 0, 0.2, 1),
+    opacity 150ms cubic-bezier(0.4, 0, 0.2, 1),
+    transform 150ms cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Keyboard focus gets a consistent cyan ring; `focus:outline-none`
+   utilities in JSX opt individual controls out. */
+:focus-visible {
+  outline: 2px solid rgba(37, 195, 255, 0.55);
+  outline-offset: 2px;
+}
 
 /* Markdown body */
 .markdown-body {
@@ -72,6 +113,23 @@ body {
 }
 .markdown-body blockquote {
   @apply my-3 border-l-2 border-cyan-400/50 pl-3 text-slate-300 italic;
+}
+.markdown-body hr {
+  @apply my-4 border-t border-white/10;
+}
+.markdown-body table {
+  @apply my-3 w-full border-collapse overflow-hidden rounded-lg text-sm;
+}
+.markdown-body th,
+.markdown-body td {
+  @apply border border-white/10 px-3 py-1.5 text-left;
+}
+.markdown-body th {
+  @apply bg-white/[0.04] font-semibold text-white;
+}
+.markdown-body li > ul,
+.markdown-body li > ol {
+  @apply my-1;
 }
 
 /* Message font-size overrides (settings) */
