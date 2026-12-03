@@ -16,7 +16,7 @@ export default function ChatError({
       <button
         type="button"
         onClick={() => reset()}
-        className="rounded-xl bg-cyan-400 px-4 py-2 text-sm font-semibold text-[#06121a] transition hover:bg-cyan-300"
+        className="rounded-xl bg-cyan-400 px-4 py-2.5 text-sm font-semibold text-slate-950 transition hover:bg-cyan-300 active:scale-[0.98]"
       >
         Try again
       </button>

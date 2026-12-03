@@ -132,7 +132,7 @@ export default function ApiKeysPage() {
             <button
               type="button"
               onClick={() => void signIn('google', { callbackUrl: '/api-keys' })}
-              className="mt-4 rounded-lg bg-cyan-300 px-4 py-2 text-sm font-semibold text-slate-950"
+              className="mt-4 rounded-xl bg-cyan-400 px-4 py-2.5 text-sm font-semibold text-slate-950 transition hover:bg-cyan-300 active:scale-[0.98]"
             >
               Sign in
             </button>
@@ -150,12 +150,12 @@ export default function ApiKeysPage() {
                 value={label}
                 onChange={(event) => setLabel(event.target.value)}
                 placeholder="Key label, e.g. My integration"
-                className="min-w-0 flex-1 rounded-lg border border-white/10 bg-black/20 px-3 py-2 text-sm text-white outline-none focus:border-cyan-300/50"
+                className="min-w-0 flex-1 rounded-xl border border-white/10 bg-black/30 px-3.5 py-2.5 text-sm text-white outline-none focus:border-cyan-300/50"
               />
               <button
                 type="submit"
                 disabled={busy || label.trim() === ''}
-                className="inline-flex items-center justify-center gap-2 rounded-lg bg-cyan-300 px-4 py-2 text-sm font-semibold text-slate-950 disabled:opacity-50"
+                className="inline-flex items-center justify-center gap-2 rounded-xl bg-cyan-400 px-4 py-2.5 text-sm font-semibold text-slate-950 transition hover:bg-cyan-300 active:scale-[0.98] disabled:opacity-50"
               >
                 {busy ? <LoaderCircle size={16} className="animate-spin" /> : <Plus size={16} />}
                 Create key
@@ -174,7 +174,7 @@ export default function ApiKeysPage() {
                     readOnly
                     value={newKey}
                     onFocus={(event) => event.currentTarget.select()}
-                    className="min-w-0 flex-1 rounded-lg border border-white/10 bg-black/30 px-3 py-2 font-mono text-xs text-amber-100"
+                    className="min-w-0 flex-1 rounded-xl border border-white/10 bg-black/30 px-3 py-2 font-mono text-xs text-amber-100"
                   />
                   <button
                     type="button"
@@ -195,7 +195,7 @@ export default function ApiKeysPage() {
             )}
 
             <section className="mt-6 space-y-3">
-              <h2 className="text-sm font-semibold uppercase tracking-wide text-slate-400">Your keys</h2>
+              <h2 className="text-[11px] font-semibold uppercase tracking-[0.12em] text-slate-500">Your keys</h2>
               {loading ? (
                 <p className="text-sm text-slate-500">Loading keys…</p>
               ) : keys.length === 0 ? (

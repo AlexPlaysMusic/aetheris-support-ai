@@ -146,7 +146,7 @@ export default function AuthModal({
                 readOnly
                 value={desktopAuthUrl}
                 onFocus={(event) => event.currentTarget.select()}
-                className="min-w-0 flex-1 rounded-lg border border-white/10 bg-black/30 px-2.5 py-2 text-xs text-cyan-100 outline-none"
+                className="min-w-0 flex-1 rounded-xl border border-white/10 bg-black/30 px-2.5 py-2 text-xs text-cyan-100 outline-none"
               />
               <button
                 type="button"
@@ -162,7 +162,7 @@ export default function AuthModal({
             <button
               type="button"
               onClick={() => window.location.assign(desktopAuthUrl)}
-              className="flex w-full items-center justify-center gap-2 rounded-lg bg-cyan-300 px-3 py-2.5 text-sm font-semibold text-slate-950 transition hover:bg-cyan-200"
+              className="flex w-full items-center justify-center gap-2 rounded-xl bg-cyan-400 px-4 py-2.5 text-sm font-semibold text-slate-950 transition hover:bg-cyan-300 active:scale-[0.98]"
             >
               <ExternalLink size={15} />
               Open sign-in link in browser
@@ -190,7 +190,7 @@ export default function AuthModal({
             onChange={(event) => setEmail(event.target.value)}
             disabled={codeSent || busy}
             placeholder="you@example.com"
-            className="w-full rounded-xl border border-white/10 bg-black/20 px-3.5 py-3 text-sm text-white outline-none transition placeholder:text-slate-600 focus:border-cyan-300/50"
+            className="w-full rounded-xl border border-white/10 bg-black/30 px-3.5 py-2.5 text-sm text-white outline-none transition placeholder:text-slate-600 focus:border-cyan-300/50"
           />
 
           {codeSent && (
@@ -210,7 +210,7 @@ export default function AuthModal({
                 value={code}
                 onChange={(event) => setCode(event.target.value.replace(/\D/g, '').slice(0, 6))}
                 placeholder="000000"
-                className="w-full rounded-xl border border-white/10 bg-black/20 px-3.5 py-3 text-center font-mono text-lg tracking-[0.4em] text-white outline-none transition placeholder:text-slate-600 focus:border-cyan-300/50"
+                className="w-full rounded-xl border border-white/10 bg-black/30 px-3.5 py-2.5 text-center font-mono text-lg tracking-[0.4em] text-white outline-none transition placeholder:text-slate-600 focus:border-cyan-300/50"
               />
               <p className="text-xs leading-5 text-slate-500">
                 We sent a code to <span className="text-slate-300">{email}</span>. It expires in 10 minutes.
@@ -229,7 +229,7 @@ export default function AuthModal({
               type="button"
               onClick={() => void sendCode()}
               disabled={busy || email.trim() === ''}
-              className="flex w-full items-center justify-center gap-2 rounded-xl bg-cyan-300 px-4 py-3 text-sm font-semibold text-slate-950 transition hover:bg-cyan-200 disabled:cursor-not-allowed disabled:opacity-50"
+              className="flex w-full items-center justify-center gap-2 rounded-xl bg-cyan-400 px-4 py-2.5 text-sm font-semibold text-slate-950 transition hover:bg-cyan-300 active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-50"
             >
               {busy ? <LoaderCircle size={16} className="animate-spin" /> : <Mail size={16} />}
               Email me a sign-in code
@@ -239,7 +239,7 @@ export default function AuthModal({
               <button
                 type="submit"
                 disabled={busy || code.length !== 6}
-                className="flex w-full items-center justify-center gap-2 rounded-xl bg-cyan-300 px-4 py-3 text-sm font-semibold text-slate-950 transition hover:bg-cyan-200 disabled:cursor-not-allowed disabled:opacity-50"
+                className="flex w-full items-center justify-center gap-2 rounded-xl bg-cyan-400 px-4 py-2.5 text-sm font-semibold text-slate-950 transition hover:bg-cyan-300 active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-50"
               >
                 {busy && <LoaderCircle size={16} className="animate-spin" />}
                 Verify and sign in

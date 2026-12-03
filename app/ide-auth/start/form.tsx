@@ -64,7 +64,7 @@ export default function IdeAuthForm({ state }: { state: string }) {
           type="button"
           disabled={busy}
           onClick={() => void signIn('google', { callbackUrl })}
-          className="mt-6 flex w-full items-center justify-center gap-3 rounded-xl bg-white px-4 py-3 text-sm font-semibold text-slate-900 disabled:opacity-60"
+          className="mt-6 flex w-full items-center justify-center gap-3 rounded-xl bg-white px-4 py-3 text-sm font-semibold text-slate-900 transition hover:bg-slate-200 disabled:opacity-60"
         >
           <span className="text-lg font-bold text-[#4285F4]" aria-hidden="true">G</span>
           Continue with Google
@@ -83,13 +83,13 @@ export default function IdeAuthForm({ state }: { state: string }) {
               onChange={(event) => setEmail(event.target.value)}
               placeholder="Email address"
               aria-label="Email address"
-              className="min-w-0 flex-1 rounded-lg border border-white/10 bg-black/20 px-3 py-2.5 text-sm text-white outline-none focus:border-cyan-300/50"
+              className="min-w-0 flex-1 rounded-xl border border-white/10 bg-black/30 px-3.5 py-2.5 text-sm text-white outline-none focus:border-cyan-300/50"
             />
             <button
               type="button"
               disabled={busy || email.trim() === ''}
               onClick={() => void sendCode()}
-              className="inline-flex items-center gap-2 rounded-lg border border-white/10 px-3 text-sm text-white disabled:opacity-50"
+              className="inline-flex items-center gap-2 rounded-xl border border-white/10 px-3 text-sm text-white transition hover:bg-white/10 disabled:opacity-50"
             >
               {busy ? <LoaderCircle size={15} className="animate-spin" /> : <Mail size={15} />}
               Send code
@@ -108,12 +108,12 @@ export default function IdeAuthForm({ state }: { state: string }) {
               onChange={(event) => setCode(event.target.value)}
               placeholder="000000"
               aria-label="Email sign-in code"
-              className="w-full rounded-lg border border-white/10 bg-black/20 px-3 py-2.5 text-center font-mono text-lg tracking-[0.4em] text-white outline-none focus:border-cyan-300/50"
+              className="w-full rounded-xl border border-white/10 bg-black/30 px-3.5 py-2.5 text-center font-mono text-lg tracking-[0.4em] text-white outline-none focus:border-cyan-300/50"
             />
             <button
               type="submit"
               disabled={busy || code.length !== 6}
-              className="w-full rounded-lg bg-cyan-300 px-4 py-2.5 text-sm font-semibold text-slate-950 disabled:opacity-50"
+              className="w-full rounded-xl bg-cyan-400 px-4 py-2.5 text-sm font-semibold text-slate-950 transition hover:bg-cyan-300 active:scale-[0.98] disabled:opacity-50"
             >
               {busy ? 'Signing in…' : 'Verify and return to VS Code'}
             </button>

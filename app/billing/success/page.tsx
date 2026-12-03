@@ -64,7 +64,7 @@ export default function BillingSuccessPage() {
             </p>
             <a
               href="/"
-              className="mt-6 rounded-xl bg-cyan-400 px-5 py-2.5 text-sm font-semibold text-[#06121a] transition hover:bg-cyan-300"
+              className="mt-6 rounded-xl bg-cyan-400 px-4 py-2.5 text-sm font-semibold text-slate-950 transition hover:bg-cyan-300 active:scale-[0.98]"
             >
               Start chatting
             </a>

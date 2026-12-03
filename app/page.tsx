@@ -1373,7 +1373,7 @@ export default function ChatPage() {
             type="button"
             onClick={() => startCardCheckout(planTier)}
             disabled={billingBusy}
-            className="flex w-full items-center justify-center gap-2 rounded-xl bg-cyan-400 px-3 py-2.5 text-sm font-semibold text-[#06121a] transition hover:bg-cyan-300 active:scale-[0.98] disabled:opacity-60"
+            className="flex w-full items-center justify-center gap-2 rounded-xl bg-cyan-400 px-3 py-2.5 text-sm font-semibold text-slate-950 transition hover:bg-cyan-300 active:scale-[0.98] disabled:opacity-60"
           >
             {billingBusy ? 'Starting checkout…' : `Subscribe with card — ${price}`}
           </button>
@@ -2499,7 +2499,7 @@ export default function ChatPage() {
                   startNewChat();
                 }
               }}
-              className="flex w-full items-center justify-center gap-2 rounded-xl bg-cyan-400 px-3 py-2.5 text-sm font-semibold text-[#06121a] transition hover:bg-cyan-300 active:scale-[0.98]"
+              className="flex w-full items-center justify-center gap-2 rounded-xl bg-cyan-400 px-3 py-2.5 text-sm font-semibold text-slate-950 transition hover:bg-cyan-300 active:scale-[0.98]"
             >
               <Plus size={16} strokeWidth={2.5} /> New Chat
             </button>
@@ -2554,7 +2554,7 @@ export default function ChatPage() {
             </div>
           )}
 
-          <p className="px-4 pb-1 text-[11px] font-semibold uppercase tracking-widest text-slate-500">
+          <p className="px-4 pb-1 text-[11px] font-semibold uppercase tracking-[0.12em] text-slate-500">
             Recent
           </p>
           <div className="flex-1 overflow-y-auto px-2 pb-2">
@@ -3257,7 +3257,7 @@ export default function ChatPage() {
                     aria-label="Send message"
                     className={`flex items-center gap-1.5 rounded-xl px-3.5 py-2 text-[13px] font-semibold transition ${
                       canSend
-                        ? 'bg-cyan-400 text-[#06121a] hover:bg-cyan-300 active:scale-95'
+                        ? 'bg-cyan-400 text-slate-950 hover:bg-cyan-300 active:scale-95'
                         : 'cursor-not-allowed bg-white/5 text-slate-500'
                     }`}
                   >
@@ -3470,7 +3470,7 @@ export default function ChatPage() {
                       placeholder="PayPal subscription id (optional)"
                       spellCheck={false}
                       autoComplete="off"
-                      className="min-w-0 flex-1 rounded-xl border border-white/10 bg-white/[0.03] px-3 py-2 text-[12.5px] text-slate-100 placeholder:text-slate-500 focus:border-cyan-400/50 focus:outline-none"
+                      className="min-w-0 flex-1 rounded-xl border border-white/10 bg-white/[0.03] px-3 py-2 text-[12.5px] text-slate-100 placeholder:text-slate-500 focus:border-cyan-300/50 focus:outline-none"
                     />
                     <button
                       type="button"
@@ -3554,7 +3554,7 @@ export default function ChatPage() {
                 <button
                   type="submit"
                   disabled={contactStatus === 'sending'}
-                  className="mt-2.5 flex w-full items-center justify-center gap-2 rounded-xl bg-cyan-400 px-3 py-2.5 text-sm font-semibold text-[#06121a] transition hover:bg-cyan-300 disabled:opacity-60"
+                  className="mt-2.5 flex w-full items-center justify-center gap-2 rounded-xl bg-cyan-400 px-3 py-2.5 text-sm font-semibold text-slate-950 transition hover:bg-cyan-300 disabled:opacity-60"
                 >
                   {contactStatus === 'sending' ? 'Sending…' : 'Send to support'}
                 </button>
